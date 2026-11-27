@@ -1,0 +1,54 @@
+{
+  "manifest_version": 3,
+  "name": "鸥赞实操测试 · 1688 商品采集器",
+  "version": "1.0.0",
+  "description": "独立提取 1688 商品详情页主图、SKU 规格矩阵、价格库存、单品包装尺寸重量与详情图，支持一键导出或复制 JSON（纯本地运行，零后端依赖）",
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "permissions": [
+    "activeTab",
+    "storage",
+    "scripting"
+  ],
+  "host_permissions": [
+    "https://detail.1688.com/*",
+    "https://www.alibaba.com/*"
+  ],
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://detail.1688.com/offer/*"
+      ],
+      "js": [
+        "content/1688-collector-bundle.js"
+      ],
+      "run_at": "document_start"
+    }
+  ],
+  "action": {
+    "default_popup": "popup/popup.html",
+    "default_title": "鸥赞实操测试 · 1688 商品采集器",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "icons/icon128.png"
+      ],
+      "matches": [
+        "https://detail.1688.com/*"
+      ]
+    }
+  ]
+}
