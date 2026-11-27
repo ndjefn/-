@@ -16,6 +16,8 @@
 |---|---|---|---|
 | TECH-001 | 1688 商品理解与 Ozon 俄语电商套图 Agent | 技术开发岗 | [查看题目](tests/TECH-001/README.md) · [查看资料](tests/TECH-001/materials/README.md) |
 
+TECH-001 的 [API 接入说明](tests/TECH-001/materials/api-access.md)与[配置模板](tests/TECH-001/materials/.env.example)已提供。请添加招聘对接人的微信领取专属测试 Key，备注“实操测试＋姓名＋TECH-001”；二维码待上传，暂通过人事获取微信联系方式。实际 Nerv 端点与模型参数仍需对接人确认。
+
 ## 如何提交成果
 
 请在你自己的 GitHub 账号下创建成果仓库，按题目要求提交源码、运行说明、中间结果与最终样例。**请勿向本题目仓库提交答案或发起答案 PR。**
