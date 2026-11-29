@@ -11,7 +11,7 @@
 - [2026-11-29 公开模型目录快照](image-api/catalog-snapshot.json)
 - [环境变量模板](.env.example)
 
-请下载脚本与请求模板并放在同一目录。脚本运行时隐藏输入图片 Key；不会自动读取 `.env`。正文中的脚本与本目录版本一致。文中提到的来源摘要、HTML 和 SHA256SUMS 属于原始资料包，不在本仓库提供。
+请下载脚本与请求模板并放在同一目录。脚本运行时隐藏输入图片 Key；不会自动读取 `.env`。正文中的脚本与本目录版本一致。脚本会把响应正文及排障用响应头保存到本地运行目录；其中可能包含图片数据或私有领取链接，请勿直接提交整个运行目录。文中提到的来源摘要、HTML 和 SHA256SUMS 属于原始资料包，不在本仓库提供。
 
 Claude Code、Codex、DSH 等工具均可用于开发和运行调用脚本，或将接口封装成自己的 Agent 工具；无需将图片模型设置为编程工具的主聊天模型。本文仅说明 Image 2.5 生图，推理模型的配置和权限请另向招聘对接人确认。
 
@@ -19,7 +19,28 @@ Claude Code、Codex、DSH 等工具均可用于开发和运行调用脚本，或
 
 核对日期：2026-11-29（北京时间）。对象：用户指定的 NervGate 中转站 `https://www.nervgate.com/v1`。本文件供开发者、接手 AI 和接口排障使用，重点是 Image 2.5 文生图。
 
-**验证状态：已读取站点公开配置、当前图片目录和实际部署的站内生图前端代码；未发送计费生图请求。正式 API 文档正文要求登录，本次未取得正文。因此，下文区分直接核对结果、前端行为和待生图验证的接入示例。它不是 NervGate 官方发布的文档。**
+**验证状态：2026-11-29 已使用临时图片 Key 实际提交两次 Flare 单图请求，均返回 HTTP 503，未取得图片。当前示例不能作为已验证可用的接入方案。正式 API 文档正文仍要求站点登录，未取得正文。本文不是 NervGate 官方发布的文档。**
+
+### 2026-11-29 实测故障记录
+
+测试时间：北京时间 15:52–15:54。地址均为 `POST https://www.nervgate.com/v1/images/generations`，模型均为 `GPT-Image-2.5-Flare`，同一临时 Key，`n=1`，红色杯子的简单提示词，`response_format=b64_json`。未自动重试。
+
+| 测试 | 参数格式 | HTTP | 服务端 X-Request-Id |
+|---|---|---|---|
+| 公开目录像素格式 | `size=1024x1024` | 503 | `b72d1a77-dae6-4048-80d3-93f973d7ab81` |
+| 当前站内工作室格式 | `image_size=1K`、`aspect_ratio=1:1`、当时目录 revision 对应的报价头 | 503 | `f07f06c0-f724-4bc7-a1b8-51ee0f15c107` |
+
+两次均返回 `X-Should-Retry: false`，未返回 `X-Nerv-Image-Receipt`，错误正文相同：
+
+```json
+{"error":{"message":"NERV 服务暂时无法完成请求，请凭请求编号联系客服；生成类请求请先查询原任务，不要自动重复提交。"}}
+```
+
+两个预先保存的 `Idempotency-Key` 分别为 `nerv-studio-00e9223c-39d1-4829-8716-0ab7deef16fd` 和 `nerv-studio-001f4e2d-e493-4785-8e56-cbfa9f6e5515`。使用原 Key 对 `/v1/images/requests/{Idempotency-Key}` 查询均为 404。把第一条响应的 `X-Request-Id` 或 `X-Client-Request-Id` 放入该任务查询路径均为 400；它们应保留供客服定位日志，不能当作已验证可用于任务查询的 ID。
+
+同一 Key 调用 `GET /v1/models` 返回 200，列表含 Flare；公开图片目录也标为可用。这只能证明目录可读且列有该模型，不能证明生成路由、上游健康或实际计费权限正常。两种参数格式均失败，尚不能认定尺寸字段就是根因，也不能确定是 Key 分组、模型映射、网关内部错误还是上游故障。需要服务商凭上述服务端请求编号检查后台日志及扣费记录；404 不证明未扣费。
+
+**当前处置：暂停重复生成，先由服务商定位故障。以下参数和脚本保留作排障资料，修复后须重新验证出图；参考图流程也未通过实测。**
 
 ## 1. 先看结论
 
@@ -86,9 +107,9 @@ Claude Code、Codex、DSH 等工具均可用于开发和运行调用脚本，或
 
 ## 4. 文生图请求参数
 
-### 4.1 推荐的最小验证模板：像素参数路径
+### 4.1 已实测返回 503 的最小模板：像素参数路径
 
-下面是基于公开目录和 Images 兼容接口整理的**待实测模板**，不是本次已经出图成功的记录。先选一个普通 Image 2.5 型号，使用 `n=1`、单一 `size` 和 `b64_json`，排除复杂参数。
+下面是基于公开目录和 Images 兼容接口整理的模板，**2026-11-29 实测返回 503，未出图**。保留它用于复现问题；当前不建议候选人反复提交此请求。
 
 ```http
 POST /v1/images/generations HTTP/1.1
@@ -108,7 +129,7 @@ Idempotency-Key: nerv-studio-<本次预先生成并保存的UUID>
 }
 ```
 
-可将 `model` 换为目录中可用且当前 Key 获准的 Sunburst 或 Exact。**`1024x1024` 是建议先测的像素值；本次没有拿到该型号完整尺寸白名单，也没有真实生图确认它必被接受。** 如果响应明确拒绝尺寸，保留错误码并按服务商契约修正，不自动改成其他分辨率冒充成功。
+其他型号的可用性需单独验证，不能把换模型视为已验证的解决办法。**`1024x1024` 的完整支持契约尚未取得；本次请求返回 503，不能证明该值被接受或被拒绝。** 如果响应明确拒绝尺寸，保留错误码并按服务商契约修正，不自动改成其他分辨率冒充成功。
 
 | 参数 | 模板用法 | 已知程度 / 注意点 |
 |---|---|---|
@@ -146,7 +167,7 @@ X-Nerv-Image-Price-Revision: <刚取得的目录revision>
 
 请求地址仍是 `/v1/images/generations`。其中 revision 必须取当前实际报价，不可永久硬编码为 330。公开报价是默认公开视图，已登录用户报价可能不同，不能把公开版本号当成当前用户一定有效的授权报价。
 
-这是对**站内前端行为的直接观察**，不是证实“所有外部 Key 均可照用”的正式保证。公开目录对 Image 2.5 声明 pixels，而这里的前端统一改为档位，属于应向服务商澄清的契约差异；后端可能做转换，但本次没有读取后端实现或生成验证。不要武断把这个差异说成已经确认的服务端 bug。
+这是对**站内前端行为的直接观察**，不是证实“所有外部 Key 均可照用”的正式保证。2026-11-29 按此格式和当时公开目录版本 330 做的对照请求也返回 503，未出图。公开目录对 Image 2.5 声明 pixels，而前端统一改为档位，仍应向服务商澄清契约差异；没有后端实现或日志证据，不能把这个差异认定为故障根因。
 
 生产接入应选定并验证一种参数路径：外部像素式，或服务商正式支持的报价档位式。不要将两套字段拼成未经验证的大请求。
 
@@ -207,6 +228,20 @@ try:
         response = error  # 保留状态、领取编号及有限错误体；不重新提交。
     with response:
         status = response.code
+        diagnostic_headers = {
+            name: response.headers.get(name)
+            for name in (
+                "X-Request-Id", "X-Client-Request-Id", "X-Nerv-Image-Receipt",
+                "X-Should-Retry", "Retry-After", "Date",
+            )
+            if response.headers.get(name)
+        }
+        (run_dir / "response-headers.json").write_text(
+            json.dumps({"http_status": status, **diagnostic_headers}, indent=2),
+            encoding="utf-8",
+        )
+        for name, value in diagnostic_headers.items():
+            print(name + ":", value)
         receipt = response.headers.get("X-Nerv-Image-Receipt", "")
         (run_dir / "receipt-id.txt").write_text(receipt, encoding="utf-8")
         raw = response.read(LIMIT + 1)
@@ -215,6 +250,7 @@ except (OSError, urllib.error.URLError, TimeoutError):
 
 if len(raw) > LIMIT:
     raise SystemExit("Response too large; recover the original result instead of generating again.")
+(run_dir / "response.json").write_bytes(raw)
 try:
     result = json.loads(raw)
 except (ValueError, UnicodeError):

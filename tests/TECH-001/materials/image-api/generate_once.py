@@ -48,6 +48,20 @@ try:
         response = error  # 保留状态、领取编号及有限错误体；不重新提交。
     with response:
         status = response.code
+        diagnostic_headers = {
+            name: response.headers.get(name)
+            for name in (
+                "X-Request-Id", "X-Client-Request-Id", "X-Nerv-Image-Receipt",
+                "X-Should-Retry", "Retry-After", "Date",
+            )
+            if response.headers.get(name)
+        }
+        (run_dir / "response-headers.json").write_text(
+            json.dumps({"http_status": status, **diagnostic_headers}, indent=2),
+            encoding="utf-8",
+        )
+        for name, value in diagnostic_headers.items():
+            print(name + ":", value)
         receipt = response.headers.get("X-Nerv-Image-Receipt", "")
         (run_dir / "receipt-id.txt").write_text(receipt, encoding="utf-8")
         raw = response.read(LIMIT + 1)
@@ -56,6 +70,7 @@ except (OSError, urllib.error.URLError, TimeoutError):
 
 if len(raw) > LIMIT:
     raise SystemExit("Response too large; recover the original result instead of generating again.")
+(run_dir / "response.json").write_bytes(raw)
 try:
     result = json.loads(raw)
 except (ValueError, UnicodeError):
