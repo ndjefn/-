@@ -1,0 +1,369 @@
+{
+  "checked_date": "2026-11-29",
+  "timezone": "Asia/Shanghai",
+  "source": "https://www.nervgate.com/api/v1/nerv-images/catalog/public",
+  "schema_version": 2,
+  "revision": "330",
+  "activated": true,
+  "scope": "Public group 56 image2.5 offers; not user-specific entitlement",
+  "offers": [
+    {
+      "canonical_model": "GPT-Image-2.5-Exact",
+      "api_only": false,
+      "offer_id": "56:GPT-Image-2.5-Exact",
+      "group_id": 56,
+      "group_name": "NERV 生图 · 全模型",
+      "model": "GPT-Image-2.5-Exact",
+      "display_name": "GPT-Image-2.5-Exact",
+      "billing_mode": "image",
+      "billing_unit": "image",
+      "currency": "CNY",
+      "available": true,
+      "enabled": true,
+      "wallet_eligible": true,
+      "default_tier": "1K",
+      "size_parameter": "pixels",
+      "tiers": [
+        {
+          "id": "1K",
+          "label": "1K",
+          "selectable": true,
+          "effective_unit_price": "0.05000000",
+          "price_source": "tier_default"
+        },
+        {
+          "id": "2K",
+          "label": "2K",
+          "selectable": true,
+          "effective_unit_price": "0.05000000",
+          "price_source": "tier_default"
+        },
+        {
+          "id": "4K",
+          "label": "4K",
+          "selectable": true,
+          "effective_unit_price": "0.05000000",
+          "price_source": "tier_default"
+        }
+      ]
+    },
+    {
+      "canonical_model": "GPT-Image-2.5-Flare",
+      "api_only": false,
+      "offer_id": "56:GPT-Image-2.5-Flare",
+      "group_id": 56,
+      "group_name": "NERV 生图 · 全模型",
+      "model": "GPT-Image-2.5-Flare",
+      "display_name": "GPT-Image-2.5-Flare",
+      "billing_mode": "image",
+      "billing_unit": "image",
+      "currency": "CNY",
+      "available": true,
+      "enabled": true,
+      "wallet_eligible": true,
+      "default_tier": "2K",
+      "size_parameter": "pixels",
+      "tiers": [
+        {
+          "id": "1K",
+          "label": "1K",
+          "selectable": true,
+          "effective_unit_price": "0.05000000",
+          "price_source": "tier_default"
+        },
+        {
+          "id": "2K",
+          "label": "2K",
+          "selectable": true,
+          "effective_unit_price": "0.05000000",
+          "price_source": "tier_default"
+        },
+        {
+          "id": "4K",
+          "label": "4K",
+          "selectable": true,
+          "effective_unit_price": "0.05000000",
+          "price_source": "tier_default"
+        }
+      ]
+    },
+    {
+      "canonical_model": "GPT-Image-2.5-Flare-4K",
+      "api_only": false,
+      "offer_id": "56:GPT-Image-2.5-Flare-4K",
+      "group_id": 56,
+      "group_name": "NERV 生图 · 全模型",
+      "model": "GPT-Image-2.5-Flare-4K",
+      "display_name": "GPT-Image-2.5-Flare-4K",
+      "billing_mode": "image",
+      "billing_unit": "image",
+      "currency": "CNY",
+      "available": true,
+      "enabled": true,
+      "wallet_eligible": true,
+      "default_tier": "4K",
+      "size_parameter": "pixels",
+      "tiers": [
+        {
+          "id": "4K",
+          "label": "4K",
+          "selectable": true,
+          "effective_unit_price": "0.15000000",
+          "price_source": "tier_default"
+        }
+      ]
+    },
+    {
+      "canonical_model": "GPT-Image-2.5-Flare-全参",
+      "api_only": false,
+      "offer_id": "56:GPT-Image-2.5-Flare-全参",
+      "group_id": 56,
+      "group_name": "NERV 生图 · 全模型",
+      "model": "GPT-Image-2.5-Flare-全参",
+      "display_name": "GPT-Image-2.5-Flare-AD",
+      "billing_mode": "image",
+      "billing_unit": "image",
+      "currency": "CNY",
+      "available": true,
+      "enabled": true,
+      "wallet_eligible": true,
+      "default_tier": "1K",
+      "size_parameter": "pixels",
+      "tiers": [
+        {
+          "id": "1K",
+          "label": "1K",
+          "selectable": true,
+          "effective_unit_price": "0.20000000",
+          "price_source": "tier_default"
+        },
+        {
+          "id": "2K",
+          "label": "2K",
+          "selectable": true,
+          "effective_unit_price": "0.20000000",
+          "price_source": "tier_default"
+        },
+        {
+          "id": "4K",
+          "label": "4K",
+          "selectable": true,
+          "effective_unit_price": "0.20000000",
+          "price_source": "tier_default"
+        }
+      ]
+    },
+    {
+      "canonical_model": "GPT-Image-2.5-Flare-原生4K",
+      "api_only": false,
+      "offer_id": "56:GPT-Image-2.5-Flare-原生4K",
+      "group_id": 56,
+      "group_name": "NERV 生图 · 全模型",
+      "model": "GPT-Image-2.5-Flare-原生4K",
+      "display_name": "GPT-Image-2.5-Flare-原生4K",
+      "billing_mode": "image",
+      "billing_unit": "image",
+      "currency": "CNY",
+      "available": true,
+      "enabled": true,
+      "wallet_eligible": true,
+      "default_tier": "4K",
+      "size_parameter": "pixels",
+      "tiers": [
+        {
+          "id": "4K",
+          "label": "4K",
+          "selectable": true,
+          "effective_unit_price": "0.12000000",
+          "price_source": "tier_default"
+        }
+      ]
+    },
+    {
+      "canonical_model": "GPT-Image-2.5-Flare-官转4K",
+      "api_only": false,
+      "offer_id": "56:GPT-Image-2.5-Flare-官转4K",
+      "group_id": 56,
+      "group_name": "NERV 生图 · 全模型",
+      "model": "GPT-Image-2.5-Flare-官转4K",
+      "display_name": "GPT-Image-2.5-Flare-官转4K",
+      "billing_mode": "image",
+      "billing_unit": "image",
+      "currency": "CNY",
+      "available": false,
+      "enabled": true,
+      "unavailable_reason": "该模型暂时不可用，请稍后刷新或选择其他模型",
+      "wallet_eligible": true,
+      "default_tier": "4K",
+      "size_parameter": "pixels",
+      "tiers": [
+        {
+          "id": "4K",
+          "label": "4K",
+          "selectable": false,
+          "effective_unit_price": "0.20000000",
+          "price_source": "tier_default"
+        }
+      ]
+    },
+    {
+      "canonical_model": "GPT-Image-2.5-Sunburst",
+      "api_only": false,
+      "offer_id": "56:GPT-Image-2.5-Sunburst",
+      "group_id": 56,
+      "group_name": "NERV 生图 · 全模型",
+      "model": "GPT-Image-2.5-Sunburst",
+      "display_name": "GPT-Image-2.5-Sunburst",
+      "billing_mode": "image",
+      "billing_unit": "image",
+      "currency": "CNY",
+      "available": true,
+      "enabled": true,
+      "wallet_eligible": true,
+      "default_tier": "2K",
+      "size_parameter": "pixels",
+      "tiers": [
+        {
+          "id": "1K",
+          "label": "1K",
+          "selectable": true,
+          "effective_unit_price": "0.05000000",
+          "price_source": "tier_default"
+        },
+        {
+          "id": "2K",
+          "label": "2K",
+          "selectable": true,
+          "effective_unit_price": "0.05000000",
+          "price_source": "tier_default"
+        },
+        {
+          "id": "4K",
+          "label": "4K",
+          "selectable": true,
+          "effective_unit_price": "0.05000000",
+          "price_source": "tier_default"
+        }
+      ]
+    },
+    {
+      "canonical_model": "GPT-Image-2.5-Sunburst-4K",
+      "api_only": false,
+      "offer_id": "56:GPT-Image-2.5-Sunburst-4K",
+      "group_id": 56,
+      "group_name": "NERV 生图 · 全模型",
+      "model": "GPT-Image-2.5-Sunburst-4K",
+      "display_name": "GPT-Image-2.5-Sunburst-4K",
+      "billing_mode": "image",
+      "billing_unit": "image",
+      "currency": "CNY",
+      "available": true,
+      "enabled": true,
+      "wallet_eligible": true,
+      "default_tier": "4K",
+      "size_parameter": "pixels",
+      "tiers": [
+        {
+          "id": "4K",
+          "label": "4K",
+          "selectable": true,
+          "effective_unit_price": "0.15000000",
+          "price_source": "tier_default"
+        }
+      ]
+    },
+    {
+      "canonical_model": "GPT-Image-2.5-Sunburst-全参",
+      "api_only": false,
+      "offer_id": "56:GPT-Image-2.5-Sunburst-全参",
+      "group_id": 56,
+      "group_name": "NERV 生图 · 全模型",
+      "model": "GPT-Image-2.5-Sunburst-全参",
+      "display_name": "GPT-Image-2.5-Sunburst-AD",
+      "billing_mode": "image",
+      "billing_unit": "image",
+      "currency": "CNY",
+      "available": true,
+      "enabled": true,
+      "wallet_eligible": true,
+      "default_tier": "1K",
+      "size_parameter": "pixels",
+      "tiers": [
+        {
+          "id": "1K",
+          "label": "1K",
+          "selectable": true,
+          "effective_unit_price": "0.20000000",
+          "price_source": "tier_default"
+        },
+        {
+          "id": "2K",
+          "label": "2K",
+          "selectable": true,
+          "effective_unit_price": "0.20000000",
+          "price_source": "tier_default"
+        },
+        {
+          "id": "4K",
+          "label": "4K",
+          "selectable": true,
+          "effective_unit_price": "0.20000000",
+          "price_source": "tier_default"
+        }
+      ]
+    },
+    {
+      "canonical_model": "GPT-Image-2.5-Sunburst-原生4K",
+      "api_only": false,
+      "offer_id": "56:GPT-Image-2.5-Sunburst-原生4K",
+      "group_id": 56,
+      "group_name": "NERV 生图 · 全模型",
+      "model": "GPT-Image-2.5-Sunburst-原生4K",
+      "display_name": "GPT-Image-2.5-Sunburst-原生4K",
+      "billing_mode": "image",
+      "billing_unit": "image",
+      "currency": "CNY",
+      "available": true,
+      "enabled": true,
+      "wallet_eligible": true,
+      "default_tier": "4K",
+      "size_parameter": "pixels",
+      "tiers": [
+        {
+          "id": "4K",
+          "label": "4K",
+          "selectable": true,
+          "effective_unit_price": "0.12000000",
+          "price_source": "tier_default"
+        }
+      ]
+    },
+    {
+      "canonical_model": "GPT-Image-2.5-Sunburst-官转4K",
+      "api_only": false,
+      "offer_id": "56:GPT-Image-2.5-Sunburst-官转4K",
+      "group_id": 56,
+      "group_name": "NERV 生图 · 全模型",
+      "model": "GPT-Image-2.5-Sunburst-官转4K",
+      "display_name": "GPT-Image-2.5-Sunburst-官转4K",
+      "billing_mode": "image",
+      "billing_unit": "image",
+      "currency": "CNY",
+      "available": false,
+      "enabled": true,
+      "unavailable_reason": "该模型暂时不可用，请稍后刷新或选择其他模型",
+      "wallet_eligible": true,
+      "default_tier": "4K",
+      "size_parameter": "pixels",
+      "tiers": [
+        {
+          "id": "4K",
+          "label": "4K",
+          "selectable": false,
+          "effective_unit_price": "0.20000000",
+          "price_source": "tier_default"
+        }
+      ]
+    }
+  ]
+}
