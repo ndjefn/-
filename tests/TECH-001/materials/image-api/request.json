@@ -2,6 +2,7 @@
   "model": "GPT-Image-2.5-Flare",
   "prompt": "A simple red ceramic mug on a white background, studio product photography, no text.",
   "n": 1,
-  "size": "1024x1024",
+  "image_size": "1K",
+  "aspect_ratio": "1:1",
   "response_format": "b64_json"
 }
