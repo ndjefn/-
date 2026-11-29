@@ -8,6 +8,36 @@
 
 **17:02 补充：其余24个可用型号已各测一张，18个成功、6个失败；加上普通Flare，共19个型号已成功文生图。完整型号、尺寸、耗时和错误见[型号实测记录](image-model-tests.md)。带4K后缀的四款、Grok-Image-2及Seedream-5.0-Pro本次失败，请勿将目录可用当作实测通过。**
 
+## 已验证的接入步骤
+
+1. **先配分组**：在 NervGate「API 密钥」中找到目标 Key，进入「选择分组」或「编辑」，绑定「NERV 生图 · 全模型」。专供本题的 Key 建议仅保留该分组；由招聘方完成配置，候选人无需获得账户管理权限。
+2. **使用正确的地址与参数**：Base URL 为 `https://www.nervgate.com/v1`，文生图调用 `POST /images/generations`。先用 `GPT-Image-2.5-Flare`、`image_size=1K`、`aspect_ratio=1:1`、`n=1`、`response_format=b64_json`。
+3. **按成功请求调用**：只需 Bearer 图片 Key、JSON Content-Type 和预先保存的 Idempotency-Key；本次成功请求没有额外分组头，没有在生图JSON中传 `group_id`，也没有传报价版本头。分组由服务端的 Key 配置决定。
+4. **运行配套脚本**：下载 [generate_once.py](image-api/generate_once.py) 和 [request.json](image-api/request.json) 放在同一目录，执行 `python generate_once.py`，按提示隐藏输入图片 Key。首次提交一次；同目录再次运行只查询原操作。
+5. **检查结果再接入 Agent**：成功必须取得并解码图片，不能只看HTTP 200。失败或超时先用原操作查询，不循环重新生成。文生图通过后，再按第3节接入商品参考图并检查商品主体一致性。
+
+完整请求头与JSON见第2节；固定分组的管理配置见第1节。不要把密钥管理接口参数复制到生图请求里。
+
+### 已验证型号与本次失败型号
+
+以下结果均为2026-11-29单张文生图，不代表其他档位、参考图或持续可用性也已验证。普通GPT型号（不含Exact、官渠和全参）本次实际1254×1254，其余成功型号均为1024×1024。
+
+| 系列 | 本次成功的完整模型名 |
+|---|---|
+| GPT-Image-2 | `GPT-Image-2`、`GPT-Image-2-Exact`、`GPT-Image-2-官渠` |
+| GPT-Image-2.5 | `GPT-Image-2.5-Flare`、`GPT-Image-2.5-Exact`、`GPT-Image-2.5-Sunburst`、`GPT-Image-2.5-Flare-全参`、`GPT-Image-2.5-Sunburst-全参` |
+| GPT-Image-2.6 | `GPT-Image-2.6-Exact`、`GPT-Image-2.6-Flare`、`GPT-Image-2.6-Flare-Exact`、`GPT-Image-2.6-Sunburst`、`GPT-Image-2.6-Sunburst-Exact` |
+| Nano-Banana | `Nano-Banana`、`Nano-Banana-2`、`Nano-Banana-2-Lite`、`Nano-Banana-2.1`、`Nano-Banana-Pro` |
+| Seedream | `Seedream-5.5` |
+
+| 本次失败的完整模型名 | HTTP与原因 | 接入时的处理 |
+|---|---|---|
+| `GPT-Image-2.5-Flare-4K`、`GPT-Image-2.5-Sunburst-4K` | 503，分组下无可用渠道 | 暂不作为默认型号，向服务商核对渠道映射 |
+| `GPT-Image-2.5-Flare-原生4K`、`GPT-Image-2.5-Sunburst-原生4K` | 502，上游访问被拒绝 | 向服务商核对上游访问权限 |
+| `Grok-Image-2`、`Seedream-5.0-Pro` | 503，分组下无可用渠道 | 向服务商核对对应型号渠道 |
+
+6个失败任务均已查询确认为 failed，但未返回费用释放状态，退款需核对账单。普通型号选4K档位与名称带4K后缀是不同组合，不能用本次后缀型号失败推断所有4K请求都会失败。详细耗时及排障编号见[完整实测记录](image-model-tests.md)。
+
 ## 1. 领取凭证与配置
 
 通过人事提供的微信联系方式领取图片 Key，备注“实操测试＋姓名＋TECH-001”。真实 Key 不得写入代码、GitHub、日志或截图。
@@ -158,6 +188,6 @@ GET https://www.nervgate.com/v1/images/requests/{request_id}?response_format=b64
 
 按官方 SHA256 恢复规则查询三次原操作均为 404。同一 Key 的 `/v1/models` 返回200并含 Flare。登录后渠道状态页没有展示 Flare 生图健康状态，不能用其文本模型的“正常”证明图片服务正常。
 
-后续招聘方反馈已定位为分组问题：生图请求需要走对应的生图分组。所提供客服对话提示检查 Key 是否绑定了其他分组，并表示可以将生图请求固定走分组；具体分组选择字段及配置步骤尚未取得，本文不猜测。客服同时反馈未扣到费用，最终仍以账户记录核对。
+后续招聘方反馈已定位为分组问题：生图请求需要走对应的生图分组。客服对话提示检查 Key 是否绑定了其他分组，并表示可以固定走生图分组。随后已核对页面设置与密钥管理接口，方法见第1节；未取得逐请求覆盖分组的官方头规范，本次成功也未使用这类头。客服同时反馈此前未扣到费用，最终仍以账户记录核对。
 
 旧说明把防重编号直接用于恢复查询是错误的，现已修正；旧像素模板也已替换。这两项属于客户端接入修正，此前503由招聘方反馈定位为分组配置问题。失败记录保留作排障证据；后续16:52文生图已复测成功，参考图及费用仍需核对。
